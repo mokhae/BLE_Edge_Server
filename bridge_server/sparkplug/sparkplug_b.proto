@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package sparkplug;
+
+option go_package = "ble_edge/bridge_server/sparkplug";
+
+message Payload {
+    uint64   timestamp = 1;
+    repeated Metric   metrics   = 2;
+    uint64   seq       = 3;
+    string   uuid      = 4;
+    bytes    body      = 5;
+}
+
+message Metric {
+    string   name      = 1;
+    uint64   timestamp = 2;
+    uint32   datatype  = 3;
+    bool     is_historical = 4;
+    bool     is_transient  = 5;
+    bool     is_null       = 6;
+
+    oneof value {
+        uint32   int_value    = 7;
+        uint64   long_value   = 8;
+        float    float_value  = 9;
+        double   double_value = 10;
+        bool     boolean_value = 11;
+        string   string_value = 12;
+        bytes    bytes_value  = 13;
+    }
+}

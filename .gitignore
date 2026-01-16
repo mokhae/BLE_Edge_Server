@@ -1,0 +1,19 @@
+# MacOS
+.DS_Store
+
+# Go
+bridge_server/bridge_server
+bridge_server/.env
+
+# Flutter
+mobile_viewer/build/
+mobile_viewer/.dart_tool/
+mobile_viewer/.flutter-plugins
+mobile_viewer/.flutter-plugins-dependencies
+mobile_viewer/.pub-cache/
+mobile_viewer/.packages
+mobile_viewer/pubspec.lock
+
+# Editor
+.idea/
+.vscode/
